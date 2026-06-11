@@ -57,7 +57,7 @@
 |------|--------|
 | 名称 | GA4 Sunseeker EliteContent 导出 |
 | 描述 | 从 GA4 导出 Blog 自然搜索页面级流量 CSV 至本地固定目录 |
-| 触发器 | 每周一 09:00（可按需改为手动运行） |
+| 触发器 | 每小时整点（`0 * * * *`，可按需改为手动运行） |
 | 运行环境 | **本地 Agent**（需本机 Chrome 已登录 GA4） |
 | Tools | 默认（Shell + MCP）；不依赖 Cloud Agent |
 

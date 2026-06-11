@@ -1,11 +1,11 @@
 {
   "name": "GA4 Sunseeker EliteContent 导出",
-  "description": "从 GA4 导出 Blog 自然搜索页面级流量 CSV，移动至本地目录并按时间段重命名。需在已登录 GA4 的系统 Chrome 上本地运行。",
+  "description": "每小时从 GA4 导出 Blog 自然搜索页面级流量 CSV，移动至本地目录并按时间段重命名。需在已登录 GA4 的系统 Chrome 上本地运行。",
   "workflow": {
     "triggers": [
       {
         "cron": {
-          "cron": "0 9 * * 1"
+          "cron": "0 * * * *"
         }
       }
     ],
