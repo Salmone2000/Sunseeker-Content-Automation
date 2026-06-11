@@ -18,6 +18,7 @@
 - 示例：GA4 Sunseeker EliteContent - 3月16日-6月10日.csv
 
 ## 环境要求
+- 必须在本地 Agent 运行；Cloud Agent 没有本机 Chrome 登录态，无法直接下载 GA4 CSV
 - 使用系统 Chrome + chrome-devtools MCP（不要用 Cursor 内置浏览器）
 - Chrome 已登录 Google 账号且已开启远程调试
 - 若连接失败，提示用户打开 chrome://inspect/#remote-debugging 后重试
@@ -57,7 +58,7 @@
 |------|--------|
 | 名称 | GA4 Sunseeker EliteContent 导出 |
 | 描述 | 从 GA4 导出 Blog 自然搜索页面级流量 CSV 至本地固定目录 |
-| 触发器 | 每周一 09:00（可按需改为手动运行） |
+| 触发器 | 每小时整点运行（cron: `0 * * * *`） |
 | 运行环境 | **本地 Agent**（需本机 Chrome 已登录 GA4） |
 | Tools | 默认（Shell + MCP）；不依赖 Cloud Agent |
 

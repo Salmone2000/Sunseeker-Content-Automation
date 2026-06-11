@@ -53,7 +53,8 @@ GA4 Sunseeker EliteContent - {开始月日}-{结束月日}.csv
 
 1. 打开 Cursor Automations 编辑器
 2. 将 `automation/prompt.md` 内容粘贴到 Instructions
-3. 参考 `automation/workflow.json` 配置触发器（建议本地运行）
+3. 参考 `automation/workflow.json` 配置触发器：每小时整点运行（`0 * * * *`）
+4. 运行环境必须选择本地 Agent，因为导出依赖已登录 GA4 的系统 Chrome
 
 ### 文件移动脚本
 
@@ -63,6 +64,7 @@ powershell -ExecutionPolicy Bypass -File ga4-sunseeker-elitecontent-export/skill
 
 ## 环境要求
 
+- 本地 Agent（Cloud Agent 无法直接操作本机 Chrome 下载 CSV）
 - 系统 Chrome（已登录 Google / GA4）
 - Chrome 远程调试：`chrome://inspect/#remote-debugging`
 - `chrome-devtools MCP`（`--autoConnect`）
