@@ -1,0 +1,22 @@
+{
+  "name": "GA4 Sunseeker EliteContent 导出",
+  "description": "从 GA4 导出 Blog 自然搜索页面级流量 CSV，移动至本地目录并按时间段重命名。需在已登录 GA4 的系统 Chrome 上本地运行。",
+  "workflow": {
+    "triggers": [
+      {
+        "cron": {
+          "cron": "0 9 * * 1"
+        }
+      }
+    ],
+    "actions": [{}],
+    "prompts": [
+      "执行 GA4 Sunseeker EliteContent 数据导出全流程。必须遵循本地 SOP：`D:\\Cursor 自动化结果存放位置\\Cursor GA4-导出数据\\SOP-GA4-Sunseeker-EliteContent-导出.md`。\n\n## 运行参数\n- 若触发消息或用户补充中给出了日期范围，使用该范围；否则默认：结束日期=今天，开始日期=今天往前推 86 天（约 3 个月），文件名中的日期格式为 `{开始月日}-{结束月日}`，结束日期不写年份。\n- 示例文件名：`GA4 Sunseeker EliteContent - 3月16日-6月10日.csv`\n\n## 环境要求\n- 使用系统 Chrome + chrome-devtools MCP（不要用 Cursor 内置浏览器）\n- Chrome 已登录 Google 账号且已开启远程调试\n- 若连接失败，提示用户打开 `chrome://inspect/#remote-debugging` 后重试\n\n## 执行步骤（按顺序，不可跳步）\n1. 打开收藏夹 `GA-4 Sunseeker Elite All Sites`，进入报告：Life cycle → 流量获取 → 流量获取情况: 带来会话的主渠道组（默认渠道组）\n2. 设置日期范围为本次参数\n3. 添加筛选：网页路径和屏幕类 | 包含 | `/blog`，应用并等待加载\n4. 添加筛选：带来会话的主渠道组（默认渠道组） | 完全匹配 | `Organic Search`；勾选后先 Escape 关闭多选菜单，确认无 Direct 误选，再应用\n5. 在表格「带来会话的主渠道组」表头旁点击 +，添加维度「网页路径和屏幕类」\n6. 点击「共享此报告」→「下载文件」→「下载 CSV 文件」\n7. 等待下载完成后，将 `%USERPROFILE%\\Downloads` 中最新 CSV 移动到 `D:\\Cursor 自动化结果存放位置\\Cursor GA4-导出数据`\n8. 重命名为 `GA4 Sunseeker EliteContent - {开始月日}-{结束月日}.csv`\n\n## 操作规范\n- 下拉框（维度、匹配类型）：点击展开 → verbose snapshot → 点击选项；禁止对下拉框使用 fill\n- 文本值（如 `/blog`）：使用 fill\n- 每次应用筛选或改日期后，等待数据刷新完成再继续\n\n## 完成回报\n导出成功后回复：\n- 最终文件完整路径\n- 文件大小\n- 日期范围\n- 筛选标签文本\n- 表格总行数（Organic Search blog 页面数）\n- 前 3 行示例数据\n\n若任一步失败，说明卡在哪一步、页面状态和下一步建议，不要静默跳过。"
+    ],
+    "model": "",
+    "agentOptions": {
+      "skipInstall": false
+    },
+    "memoryEnabled": true
+  }
+}
